@@ -96,6 +96,8 @@ using namespace std;
 
 int SubArraySum(vector<int> &arr,int n,int k){
     int cnt = 0;
+    //map store key as prefixsum and value as cnt
+    //mp<prefixsum,cnt>
     map<int,int> mp;
     mp[0] = 1;
     int presum = 0;
