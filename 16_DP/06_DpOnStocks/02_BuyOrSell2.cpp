@@ -235,3 +235,30 @@ Space Complexity: O(1)
     2 1D DP table of size 2*2
 ==================================================
 */
+
+
+//Tabulation Approach with space optimization of using only 4 variables
+//it is same of last approach just in place of 2 1D array we use 4 variables
+
+/*
+class Solution {
+public:
+    int maxProfit(vector<int>& prices) {
+        int n = prices.size();
+        //Tabulation space optimization approach with 4 variables
+        int aheadBuy,aheadNotBuy,curBuy,curNotBuy;
+        aheadBuy = aheadNotBuy = 0;
+        //base case
+        aheadNotBuy = aheadBuy = 0;
+        for(int idx=n-1;idx>=0;idx--){
+            curBuy = max(-prices[idx]+ aheadNotBuy,
+                        0 + aheadBuy);
+            curNotBuy = max(prices[idx]+ aheadBuy,
+                             0 + aheadNotBuy);
+            aheadBuy = curBuy;
+            aheadNotBuy = curNotBuy;
+        }
+        return aheadBuy;
+    }
+};
+*/
