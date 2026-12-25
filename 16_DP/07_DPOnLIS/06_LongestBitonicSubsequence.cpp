@@ -39,6 +39,8 @@ Algorithm:
     4. Track the maximum value obtained from all indices.
 */
 
+/*
+
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -85,12 +87,87 @@ int main(){
     cout << obj.longestBitonic(nums);
     return 0;
 }
+*/
 
 /*
 ==================================================
 Complexity Analysis:
 Time Complexity: O(n²)
     We use two nested loops to compute LIS and LDS.
+Space Complexity: O(n)
+    We use two arrays of size n to store LIS and LDS values.
+==================================================
+*/
+
+//Optimal Solution
+//O(nlogn) solution means using binary search method 
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+  public:
+    int longestBitonic(vector<int> &arr) {
+        int n = arr.size();
+        
+        vector<int> LIS(n,1),LDS(n,1);
+        vector<int> temp;
+        
+        //calculating Longest Increasing Subsequence for each index
+        //using binary search (nlogn)
+        for(int idx=0;idx<n;idx++){
+            //push 
+            if(temp.empty() || temp.back()<arr[idx]){
+                temp.push_back(arr[idx]);
+                LIS[idx] = temp.size();
+            }else{
+                //find out index with value greater than arr[idx]
+                int index = lower_bound(temp.begin(),temp.end(),arr[idx])-temp.begin();
+                temp[index] = arr[idx];
+                //update with updated index
+                LIS[idx] = index+1;
+            }
+        }
+        
+        vector<int> temp2;
+        //calculating Longest Decreasing Subsequence for each index
+        //using binary search (nlogn)
+        for(int idx=n-1;idx>=0;idx--){
+            //push 
+            if(temp2.empty() || temp2.back()<arr[idx]){
+                temp2.push_back(arr[idx]);
+                LDS[idx] = temp2.size();
+            }else{
+                //find out index with value greater than arr[idx]
+                int index = lower_bound(temp2.begin(),temp2.end(),arr[idx])-temp2.begin();
+                temp2[index] = arr[idx];
+                //update with updated index
+                LDS[idx] = index+1;
+            }
+        }
+        
+        //calculating ans = LIS[idx]+LDS[idx]-1 (-1 because of double calculating idx)
+        int ans = 0;
+        for(int idx=0;idx<n;idx++){
+            if (LIS[idx] > 1 && LDS[idx] > 1) {
+               int val = LIS[idx] + LDS[idx] - 1;
+               ans = max(ans, val);
+           }
+        }
+        return ans;
+    }
+};
+
+int main(){
+    vector<int> nums = {1, 11, 2, 10, 4, 5, 2, 1};
+    Solution obj;
+    cout << obj.longestBitonic(nums);
+    return 0;
+}
+
+/*
+==================================================
+Complexity Analysis:
+Time Complexity: O(nlogn)
 Space Complexity: O(n)
     We use two arrays of size n to store LIS and LDS values.
 ==================================================
